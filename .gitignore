@@ -1,0 +1,6 @@
+*_cred.json
+.env
+*.secret
+credenciales.txt
+registros.jsonl
+node_modules/

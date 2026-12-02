@@ -1,0 +1,14 @@
+apiVersion: 1
+datasources:
+  - name: mysql
+    type: mysql
+    uid: ag5y35n9soem8c
+    url: 127.0.0.1:3306
+    user: grafana_proyecto
+    isDefault: true
+    editable: false
+    jsonData:
+      database: proyecto_clase
+      timezone: '+00:00'
+    secureJsonData:
+      password: __DB_PASSWORD__

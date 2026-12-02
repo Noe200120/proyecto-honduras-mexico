@@ -1,0 +1,10 @@
+apiVersion: 1
+providers:
+  - name: indicadores
+    orgId: 1
+    folder: Proyecto de clase
+    type: file
+    disableDeletion: true
+    allowUiUpdates: true
+    options:
+      path: /var/lib/grafana/proyecto-dashboards

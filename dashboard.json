@@ -514,7 +514,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\r\n    CAST(CONCAT(anio, '-01-01') AS DATETIME) AS time,\r\n    pais AS metric,\r\n    pib_usd AS value\r\nFROM indicadores\r\nWHERE pib_usd IS NOT NULL\r\nAND codigo_pais IN (${pais:sqlstring})\r\nAND $__timeFilter(CAST(CONCAT(anio, '-01-01') AS DATETIME))\nORDER BY time;",
+          "rawSql": "SELECT\r\n    CAST(CONCAT(anio, '-01-01') AS DATETIME) AS time,\r\n    pais AS metric,\r\n    pib_usd AS value\r\nFROM indicadores\r\nWHERE pib_usd IS NOT NULL\r\nAND codigo_pais IN (${pais:sqlstring})\r\nAND CAST(CONCAT(anio, '-01-01') AS DATETIME) BETWEEN $__timeFrom() AND $__timeTo()\nORDER BY time;",
           "refId": "A",
           "sql": {
             "columns": [
@@ -667,7 +667,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\r\n    CAST(CONCAT(anio, '-01-01') AS DATETIME) AS time,\r\n    pais AS metric,\r\n    poblacion_total / 1000000 AS value\r\nFROM indicadores\r\nWHERE poblacion_total IS NOT NULL\r\nAND codigo_pais IN (${pais:sqlstring})\r\nAND $__timeFilter(CAST(CONCAT(anio, '-01-01') AS DATETIME))\nORDER BY time;",
+          "rawSql": "SELECT\r\n    CAST(CONCAT(anio, '-01-01') AS DATETIME) AS time,\r\n    pais AS metric,\r\n    poblacion_total / 1000000 AS value\r\nFROM indicadores\r\nWHERE poblacion_total IS NOT NULL\r\nAND codigo_pais IN (${pais:sqlstring})\r\nAND CAST(CONCAT(anio, '-01-01') AS DATETIME) BETWEEN $__timeFrom() AND $__timeTo()\nORDER BY time;",
           "refId": "A",
           "sql": {
             "columns": [
@@ -821,7 +821,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\r\n    CAST(CONCAT(anio, '-01-01') AS DATETIME) AS time,\r\n    pais AS metric,\r\n    idh AS value\r\nFROM indicadores\r\nWHERE idh IS NOT NULL\r\nAND codigo_pais IN (${pais:sqlstring})\r\nAND $__timeFilter(CAST(CONCAT(anio, '-01-01') AS DATETIME))\nORDER BY time;",
+          "rawSql": "SELECT\r\n    CAST(CONCAT(anio, '-01-01') AS DATETIME) AS time,\r\n    pais AS metric,\r\n    idh AS value\r\nFROM indicadores\r\nWHERE idh IS NOT NULL\r\nAND codigo_pais IN (${pais:sqlstring})\r\nAND CAST(CONCAT(anio, '-01-01') AS DATETIME) BETWEEN $__timeFrom() AND $__timeTo()\nORDER BY time;",
           "refId": "A",
           "sql": {
             "columns": [
@@ -974,7 +974,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\r\n    CAST(CONCAT(anio, '-01-01') AS DATETIME) AS time,\r\n    pais AS metric,\r\n    balanza_comercial_usd AS value\r\nFROM indicadores\r\nWHERE balanza_comercial_usd IS NOT NULL\r\nAND codigo_pais IN (${pais:sqlstring})\r\nAND $__timeFilter(CAST(CONCAT(anio, '-01-01') AS DATETIME))\nORDER BY time;",
+          "rawSql": "SELECT\r\n    CAST(CONCAT(anio, '-01-01') AS DATETIME) AS time,\r\n    pais AS metric,\r\n    balanza_comercial_usd AS value\r\nFROM indicadores\r\nWHERE balanza_comercial_usd IS NOT NULL\r\nAND codigo_pais IN (${pais:sqlstring})\r\nAND CAST(CONCAT(anio, '-01-01') AS DATETIME) BETWEEN $__timeFrom() AND $__timeTo()\nORDER BY time;",
           "refId": "A",
           "sql": {
             "columns": [
@@ -1127,7 +1127,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\r\n    CAST(CONCAT(anio, '-01-01') AS DATETIME) AS time,\r\n    pais AS metric,\r\n    usuarios_internet_pct AS value\r\nFROM indicadores\r\nWHERE usuarios_internet_pct IS NOT NULL\r\nAND codigo_pais IN (${pais:sqlstring})\r\nAND $__timeFilter(CAST(CONCAT(anio, '-01-01') AS DATETIME))\nORDER BY time;",
+          "rawSql": "SELECT\r\n    CAST(CONCAT(anio, '-01-01') AS DATETIME) AS time,\r\n    pais AS metric,\r\n    usuarios_internet_pct AS value\r\nFROM indicadores\r\nWHERE usuarios_internet_pct IS NOT NULL\r\nAND codigo_pais IN (${pais:sqlstring})\r\nAND CAST(CONCAT(anio, '-01-01') AS DATETIME) BETWEEN $__timeFrom() AND $__timeTo()\nORDER BY time;",
           "refId": "A",
           "sql": {
             "columns": [
@@ -1281,7 +1281,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\r\n    CAST(CONCAT(anio, '-01-01') AS DATETIME) AS time,\r\n    pais AS metric,\r\n    electricidad_pct AS value\r\nFROM indicadores\r\nWHERE electricidad_pct IS NOT NULL\r\nAND codigo_pais IN (${pais:sqlstring})\r\nAND $__timeFilter(CAST(CONCAT(anio, '-01-01') AS DATETIME))\nORDER BY time;",
+          "rawSql": "SELECT\r\n    CAST(CONCAT(anio, '-01-01') AS DATETIME) AS time,\r\n    pais AS metric,\r\n    electricidad_pct AS value\r\nFROM indicadores\r\nWHERE electricidad_pct IS NOT NULL\r\nAND codigo_pais IN (${pais:sqlstring})\r\nAND CAST(CONCAT(anio, '-01-01') AS DATETIME) BETWEEN $__timeFrom() AND $__timeTo()\nORDER BY time;",
           "refId": "A",
           "sql": {
             "columns": [
@@ -1532,7 +1532,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\r\n    CAST(CONCAT(anio, '-01-01') AS DATETIME) AS time,\r\n    pais AS metric,\r\n    gasto_publico_salud_pct_pib AS value\r\nFROM indicadores\r\nWHERE gasto_publico_salud_pct_pib IS NOT NULL\r\nAND codigo_pais IN (${pais:sqlstring})\r\nAND $__timeFilter(CAST(CONCAT(anio, '-01-01') AS DATETIME))\nORDER BY time;",
+          "rawSql": "SELECT\r\n    CAST(CONCAT(anio, '-01-01') AS DATETIME) AS time,\r\n    pais AS metric,\r\n    gasto_publico_salud_pct_pib AS value\r\nFROM indicadores\r\nWHERE gasto_publico_salud_pct_pib IS NOT NULL\r\nAND codigo_pais IN (${pais:sqlstring})\r\nAND CAST(CONCAT(anio, '-01-01') AS DATETIME) BETWEEN $__timeFrom() AND $__timeTo()\nORDER BY time;",
           "refId": "A",
           "sql": {
             "columns": [

@@ -59,8 +59,9 @@ if [[ $GF_EXIST == 1 && ! -f $SECRETS/instalacion ]]; then
     [[ ! -e $path ]] || fail "Ya existe $path; no se sobrescribirá."
   done
 fi
-MQ_TOPIC=proyecto/indicadores
-if [[ $MQ_EXIST == 1 ]]; then MQ_TOPIC=hnmx-auto/indicadores; fi
+MQ_PREFIX=proyecto
+if [[ $MQ_EXIST == 1 ]]; then MQ_PREFIX=hnmx-auto; fi
+MQ_TOPIC=$MQ_PREFIX/indicadores
 if [[ ! -f $SECRETS/instalacion ]]; then
   [[ ! -e $BASE ]] || fail "Ya existe $BASE; se evita sobrescribirlo."
   if [[ $NR_EXIST == 1 ]] && unit_exists "$NR_SERVICE"; then fail "Ya existe $NR_SERVICE; no se sobrescribirá."; fi
@@ -82,7 +83,7 @@ if [[ $DB_EXIST == 1 ]]; then
   if [[ ! -f $SECRETS/instalacion ]] && [[ $(mariadb -Nse "SELECT COUNT(*) FROM information_schema.SCHEMATA WHERE SCHEMA_NAME='$DB_NAME'") != 0 ]]; then fail "Base $DB_NAME ya existe; se evita sobrescribirla."; fi
   if [[ ! -f $SECRETS/instalacion ]] && [[ $(mariadb -Nse "SELECT COUNT(*) FROM mysql.user WHERE User IN ('hnmx_auto_nr','hnmx_auto_gf')") != 0 ]]; then fail 'Ya existen usuarios SQL reservados para este proyecto.'; fi
 fi
-for f in flows.json dashboard.json proyecto_clase.sql enviar_datos.sh honduras_mexico_1980_2025.csv config/mosquitto.conf config/dashboard.yaml config/datasource.yaml; do
+for f in flows.json dashboard.json proyecto_clase.sql enviar_datos.sh enviar_adicionales.sh honduras_mexico_1980_2025.csv poblacion_departamentos_1980_2025.csv cobertura_salud_1980_2025.csv config/mosquitto.conf config/dashboard.yaml config/datasource.yaml; do
   [[ -s $DIR/$f ]] || { echo "Falta $f"; exit 1; }
 done
 install -d -m 700 "$SECRETS"
@@ -145,6 +146,8 @@ if [[ $DB_EXIST == 1 ]]; then NR_DB_USER=hnmx_auto_nr; GF_DB_USER=hnmx_auto_gf; 
 install -d -m 755 "$BASE"
 install -m 644 "$DIR/honduras_mexico_1980_2025.csv" "$BASE/"
 install -m 755 "$DIR/enviar_datos.sh" "$BASE/"
+for f in poblacion_departamentos_1980_2025.csv cobertura_salud_1980_2025.csv; do install -m 644 "$DIR/$f" "$BASE/"; done
+install -m 755 "$DIR/enviar_adicionales.sh" "$BASE/"
 touch "$SECRETS/instalacion"
 echo '[2/8] Configurando MariaDB'
 if [[ $DB_EXIST == 0 ]]; then
@@ -225,13 +228,14 @@ if [[ ! -d $NR/node_modules/node-red-node-mysql || ! -d $NR/node_modules/bcryptj
   runuser -u proyecto-nr -- npm --prefix "$NR" --cache "$NR/.npm" install --omit=dev node-red-node-mysql@3.0.3 bcryptjs@3
 fi
 if [[ -f $NR/flows.json ]]; then cp -p "$NR/flows.json" "$SECRETS/flows-respaldo.json"; fi
-python3 - "$DIR/flows.json" "$NR/flows.json" "$MQ_PORT" "$DB_NAME" "$MQ_TOPIC" <<'PYFLOW'
+python3 - "$DIR/flows.json" "$NR/flows.json" "$MQ_PORT" "$DB_NAME" "$MQ_PREFIX" <<'PYFLOW'
 import json,sys
-src,dst,port,db,topic=sys.argv[1:]
+src,dst,port,db,prefix=sys.argv[1:]
 data=json.load(open(src))
 for n in data:
     if n.get('type')=='mqtt-broker': n['port']=int(port)
-    if n.get('type')=='mqtt in': n['topic']=topic
+    if n.get('type')=='mqtt in': n['topic']=prefix+'/+'
+    if n.get('type')=='function': n['func']=n['func'].replace('proyecto/',prefix+'/')
     if n.get('type')=='MySQLdatabase': n['db']=db
 with open(dst,'w') as f: json.dump(data,f,indent=2)
 PYFLOW
@@ -268,28 +272,35 @@ systemctl daemon-reload
 systemctl enable --now "$NR_SERVICE"
 systemctl restart "$NR_SERVICE"
 echo '[5/8] Cargando registros por Bash y MQTT'
-EXPECTED=$(python3 - "$BASE/honduras_mexico_1980_2025.csv" <<'PY'
-import csv,sys
-with open(sys.argv[1],encoding='utf-8-sig') as f: print(sum(1 for _ in csv.DictReader(f)))
-PY
-)
-TOTAL=0
+for script in enviar_datos.sh enviar_adicionales.sh; do
+  sed -e "s/-p 1883/-p $MQ_PORT/g" -e "s|proyecto/|$MQ_PREFIX/|g" "$DIR/$script" > "$BASE/$script"
+done
+# Esperar al editor y después a las conexiones MQTT/SQL.
+for j in {1..60}; do
+  if curl -fsS -o /dev/null "http://127.0.0.1:$NR_PORT/"; then break; fi
+  sleep 2
+done
+sleep 5
+verificar_datos() {
+  local tabla archivo esperado total
+  for par in 'indicadores:honduras_mexico_1980_2025.csv' 'poblacion_departamentos:poblacion_departamentos_1980_2025.csv' 'cobertura_salud:cobertura_salud_1980_2025.csv'; do
+    tabla=${par%%:*}; archivo=${par#*:}
+    esperado=$(python3 -c 'import csv,sys; print(sum(1 for _ in csv.DictReader(open(sys.argv[1],encoding="utf-8-sig"))))' "$BASE/$archivo")
+    total=$(mariadb -Nse "SELECT COUNT(*) FROM $DB_NAME.$tabla")
+    [[ $total == "$esperado" ]] || return 1
+  done
+}
+OK=0
 for intento in 1 2 3; do
-  for j in {1..60}; do
-    if curl -fsS -o /dev/null http://127.0.0.1:$NR_PORT/; then break; fi
+  bash "$BASE/enviar_datos.sh"
+  bash "$BASE/enviar_adicionales.sh"
+  for j in {1..30}; do
+    if verificar_datos; then OK=1; break 2; fi
     sleep 2
   done
-  sleep 5
-  sed -e "s/-p 1883/-p $MQ_PORT/g" -e "s|proyecto/indicadores|$MQ_TOPIC|g" "$DIR/enviar_datos.sh" > "$BASE/enviar_datos.sh"
-  bash "$BASE/enviar_datos.sh"
-  for j in {1..20}; do
-    TOTAL=$(mariadb -Nse "SELECT COUNT(*) FROM $DB_NAME.indicadores")
-    [[ $TOTAL == "$EXPECTED" ]] && break 2
-    sleep 1
-  done
 done
-[[ $TOTAL == "$EXPECTED" ]] || { echo "Solo $TOTAL de $EXPECTED registros; revisa journalctl -u $NR_SERVICE"; exit 1; }
-echo "[OK] $TOTAL registros en MariaDB"
+[[ $OK == 1 ]] || fail "Carga incompleta; revisa journalctl -u $NR_SERVICE"
+echo '[OK] Conteos de los tres CSV verificados'
 echo '[6/8] Aprovisionando Grafana'
 if [[ -f $GF_DIR/dashboard.json ]]; then cp -p "$GF_DIR/dashboard.json" "$SECRETS/dashboard-respaldo.json"; fi
 install -d -o root -g grafana -m 750 "$GF_DIR"
@@ -301,13 +312,14 @@ def fix(x):
     if isinstance(x,dict):
         for k,v in list(x.items()):
             if isinstance(v,str):
-                x[k]=v.replace('ag5y35n9soem8c',uid).replace("$__timeFilter(CAST(CONCAT(anio, '-01-01') AS DATETIME))", "CAST(CONCAT(anio, '-01-01') AS DATETIME) BETWEEN $__timeFrom() AND $__timeTo()")
+                x[k]=v.replace('${DS_MYSQL}',uid).replace('ag5y35n9soem8c',uid).replace("$__timeFilter(CAST(CONCAT(anio, '-01-01') AS DATETIME))", "CAST(CONCAT(anio, '-01-01') AS DATETIME) BETWEEN $__timeFrom() AND $__timeTo()")
                 if k=='datasource' and v=='mysql': x[k]=name
                 if k=='dataset' and v=='proyecto_clase': x[k]=db
             else: fix(v)
     elif isinstance(x,list):
         for v in x: fix(v)
 fix(data)
+data.pop('__inputs',None)
 data['uid']=dash; data['id']=None
 with open(dst,'w') as f: json.dump(data,f,indent=2,ensure_ascii=False)
 PYDASH
@@ -371,7 +383,7 @@ if systemctl is-active --quiet firewalld; then
 fi
 echo '[8/8] Verificación final'
 for svc in mariadb "$MQ_SERVICE" "$NR_SERVICE" grafana-server; do systemctl is-active "$svc"; done
-mariadb -e "SELECT pais, COUNT(*) AS registros FROM $DB_NAME.indicadores GROUP BY pais;"
+mariadb -e "SELECT pais, COUNT(*) AS registros FROM $DB_NAME.indicadores GROUP BY pais; SELECT COUNT(*) AS departamentos, COUNT(poblacion) AS disponibles FROM $DB_NAME.poblacion_departamentos; SELECT COUNT(*) AS salud, COUNT(indice_uhc) AS disponibles FROM $DB_NAME.cobertura_salud;"
 touch "$SECRETS/instalacion"
 IP=$(hostname -I | awk '{print $1}')
 printf '\nINSTALACION COMPLETADA\nGrafana: http://%s:3000/d/%s\nNode-RED: http://%s:%s\nCredenciales del proyecto: sudo cat %s/credenciales.txt\n' "$IP" "$DASH_UID" "$IP" "$NR_PORT" "$SECRETS"

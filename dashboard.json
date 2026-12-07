@@ -1,4 +1,49 @@
 {
+  "__elements": {},
+  "__requires": [
+    {
+      "type": "panel",
+      "id": "barchart",
+      "name": "Bar chart",
+      "version": ""
+    },
+    {
+      "type": "grafana",
+      "id": "grafana",
+      "name": "Grafana",
+      "version": "13.3.2"
+    },
+    {
+      "type": "panel",
+      "id": "histogram",
+      "name": "Histogram",
+      "version": ""
+    },
+    {
+      "type": "datasource",
+      "id": "mysql",
+      "name": "MySQL",
+      "version": "13.1.8"
+    },
+    {
+      "type": "panel",
+      "id": "piechart",
+      "name": "Pie chart",
+      "version": ""
+    },
+    {
+      "type": "panel",
+      "id": "stat",
+      "name": "Stat",
+      "version": ""
+    },
+    {
+      "type": "panel",
+      "id": "timeseries",
+      "name": "Time series",
+      "version": ""
+    }
+  ],
   "annotations": {
     "list": [
       {
@@ -19,6 +64,7 @@
   "editable": true,
   "fiscalYearStartMonth": 0,
   "graphTooltip": 0,
+  "links": [],
   "liveNow": false,
   "panels": [
     {
@@ -30,8 +76,7 @@
       "fieldConfig": {
         "defaults": {
           "color": {
-            "mode": "fixed",
-            "fixedColor": "green"
+            "mode": "thresholds"
           },
           "decimals": 2,
           "thresholds": {
@@ -48,18 +93,13 @@
             ]
           },
           "unit": "currencyUSD"
-        }
-      },
-      "gridPos": {
-        "h": 3,
-        "w": 6,
-        "x": 0,
-        "y": 0
+        },
+        "overrides": []
       },
       "id": 9,
       "options": {
         "colorMode": "value",
-        "graphMode": "none",
+        "graphMode": "area",
         "justifyMode": "center",
         "orientation": "auto",
         "percentChangeColorMode": "standard",
@@ -110,7 +150,7 @@
           }
         }
       ],
-      "title": "PIB de Honduras - 2025",
+      "title": "PIB de Honduras ",
       "type": "stat"
     },
     {
@@ -122,8 +162,8 @@
       "fieldConfig": {
         "defaults": {
           "color": {
-            "mode": "fixed",
-            "fixedColor": "red"
+            "fixedColor": "semi-dark-red",
+            "mode": "fixed"
           },
           "decimals": 2,
           "thresholds": {
@@ -140,18 +180,19 @@
             ]
           },
           "unit": "currencyUSD"
-        }
+        },
+        "overrides": []
       },
       "gridPos": {
         "h": 3,
-        "w": 6,
+        "w": 5,
         "x": 6,
         "y": 0
       },
       "id": 10,
       "options": {
         "colorMode": "value",
-        "graphMode": "none",
+        "graphMode": "area",
         "justifyMode": "auto",
         "orientation": "auto",
         "percentChangeColorMode": "standard",
@@ -202,7 +243,7 @@
           }
         }
       ],
-      "title": "PIB de México - 2025",
+      "title": "PIB de México",
       "type": "stat"
     },
     {
@@ -214,8 +255,7 @@
       "fieldConfig": {
         "defaults": {
           "color": {
-            "mode": "fixed",
-            "fixedColor": "green"
+            "mode": "thresholds"
           },
           "decimals": 2,
           "thresholds": {
@@ -227,19 +267,20 @@
               }
             ]
           },
-          "unit": "suffix: M"
-        }
+          "unit": "suffix:M"
+        },
+        "overrides": []
       },
       "gridPos": {
         "h": 3,
         "w": 6,
-        "x": 12,
+        "x": 11,
         "y": 0
       },
       "id": 11,
       "options": {
         "colorMode": "value",
-        "graphMode": "none",
+        "graphMode": "area",
         "justifyMode": "auto",
         "orientation": "auto",
         "percentChangeColorMode": "standard",
@@ -290,7 +331,7 @@
           }
         }
       ],
-      "title": "Población de Honduras - 2025",
+      "title": "Población de Honduras",
       "type": "stat"
     },
     {
@@ -302,8 +343,7 @@
       "fieldConfig": {
         "defaults": {
           "color": {
-            "mode": "fixed",
-            "fixedColor": "red"
+            "mode": "thresholds"
           },
           "thresholds": {
             "mode": "absolute",
@@ -318,20 +358,20 @@
               }
             ]
           },
-          "unit": "suffix: M",
-          "decimals": 2
-        }
+          "unit": "suffix:M"
+        },
+        "overrides": []
       },
       "gridPos": {
         "h": 3,
-        "w": 6,
-        "x": 18,
+        "w": 7,
+        "x": 17,
         "y": 0
       },
       "id": 12,
       "options": {
         "colorMode": "value",
-        "graphMode": "none",
+        "graphMode": "area",
         "justifyMode": "auto",
         "orientation": "auto",
         "percentChangeColorMode": "standard",
@@ -382,7 +422,7 @@
           }
         }
       ],
-      "title": "Población de México - 2025",
+      "title": "Población de México",
       "type": "stat"
     },
     {
@@ -398,7 +438,7 @@
             "seriesBy": "last"
           },
           "custom": {
-            "axisBorderShow": false,
+            "axisBorderShow": true,
             "axisCenteredZero": false,
             "axisColorMode": "series",
             "axisLabel": "",
@@ -450,38 +490,7 @@
           },
           "unit": "currencyUSD"
         },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Honduras"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "green"
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Mexico"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "red"
-                }
-              }
-            ]
-          }
-        ]
+        "overrides": []
       },
       "gridPos": {
         "h": 10,
@@ -514,7 +523,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\r\n    CAST(CONCAT(anio, '-01-01') AS DATETIME) AS time,\r\n    pais AS metric,\r\n    pib_usd AS value\r\nFROM indicadores\r\nWHERE pib_usd IS NOT NULL\r\nAND codigo_pais IN (${pais:sqlstring})\r\nAND CAST(CONCAT(anio, '-01-01') AS DATETIME) BETWEEN $__timeFrom() AND $__timeTo()\nORDER BY time;",
+          "rawSql": "SELECT\n    CAST(CONCAT(anio, '-01-01') AS DATETIME) AS time,\n    pais AS metric,\n    pib_usd AS value\nFROM indicadores\nWHERE pib_usd IS NOT NULL\nAND codigo_pais IN (${pais:sqlstring})\nAND CAST(CONCAT(anio, '-01-01') AS DATETIME) BETWEEN $__timeFrom() AND $__timeTo()\nORDER BY time;",
           "refId": "A",
           "sql": {
             "columns": [
@@ -550,7 +559,7 @@
             "seriesBy": "last"
           },
           "custom": {
-            "axisBorderShow": false,
+            "axisBorderShow": true,
             "axisCenteredZero": false,
             "axisColorMode": "series",
             "axisLabel": "",
@@ -586,7 +595,7 @@
               "mode": "off"
             }
           },
-          "decimals": 1,
+          "decimals": 0,
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -600,41 +609,9 @@
               }
             ]
           },
-          "unit": "suffix: M",
-          "min": 0
+          "unit": "locale"
         },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Honduras"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "green"
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Mexico"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "red"
-                }
-              }
-            ]
-          }
-        ]
+        "overrides": []
       },
       "gridPos": {
         "h": 10,
@@ -667,7 +644,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\r\n    CAST(CONCAT(anio, '-01-01') AS DATETIME) AS time,\r\n    pais AS metric,\r\n    poblacion_total / 1000000 AS value\r\nFROM indicadores\r\nWHERE poblacion_total IS NOT NULL\r\nAND codigo_pais IN (${pais:sqlstring})\r\nAND CAST(CONCAT(anio, '-01-01') AS DATETIME) BETWEEN $__timeFrom() AND $__timeTo()\nORDER BY time;",
+          "rawSql": "SELECT\n    CAST(CONCAT(anio, '-01-01') AS DATETIME) AS time,\n    pais AS metric,\n    poblacion_total AS value\nFROM indicadores\nWHERE poblacion_total IS NOT NULL\nAND codigo_pais IN (${pais:sqlstring})\nAND CAST(CONCAT(anio, '-01-01') AS DATETIME) BETWEEN $__timeFrom() AND $__timeTo()\nORDER BY time;",
           "refId": "A",
           "sql": {
             "columns": [
@@ -704,7 +681,7 @@
             "seriesBy": "last"
           },
           "custom": {
-            "axisBorderShow": false,
+            "axisBorderShow": true,
             "axisCenteredZero": false,
             "axisColorMode": "series",
             "axisLabel": "",
@@ -757,38 +734,7 @@
           },
           "unit": "none"
         },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Honduras"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "green"
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Mexico"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "red"
-                }
-              }
-            ]
-          }
-        ]
+        "overrides": []
       },
       "gridPos": {
         "h": 10,
@@ -821,7 +767,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\r\n    CAST(CONCAT(anio, '-01-01') AS DATETIME) AS time,\r\n    pais AS metric,\r\n    idh AS value\r\nFROM indicadores\r\nWHERE idh IS NOT NULL\r\nAND codigo_pais IN (${pais:sqlstring})\r\nAND CAST(CONCAT(anio, '-01-01') AS DATETIME) BETWEEN $__timeFrom() AND $__timeTo()\nORDER BY time;",
+          "rawSql": "SELECT\n    CAST(CONCAT(anio, '-01-01') AS DATETIME) AS time,\n    pais AS metric,\n    idh AS value\nFROM indicadores\nWHERE idh IS NOT NULL\nAND codigo_pais IN (${pais:sqlstring})\nAND CAST(CONCAT(anio, '-01-01') AS DATETIME) BETWEEN $__timeFrom() AND $__timeTo()\nORDER BY time;",
           "refId": "A",
           "sql": {
             "columns": [
@@ -910,38 +856,7 @@
           },
           "unit": "currencyUSD"
         },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Honduras"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "green"
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Mexico"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "red"
-                }
-              }
-            ]
-          }
-        ]
+        "overrides": []
       },
       "gridPos": {
         "h": 10,
@@ -974,7 +889,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\r\n    CAST(CONCAT(anio, '-01-01') AS DATETIME) AS time,\r\n    pais AS metric,\r\n    balanza_comercial_usd AS value\r\nFROM indicadores\r\nWHERE balanza_comercial_usd IS NOT NULL\r\nAND codigo_pais IN (${pais:sqlstring})\r\nAND CAST(CONCAT(anio, '-01-01') AS DATETIME) BETWEEN $__timeFrom() AND $__timeTo()\nORDER BY time;",
+          "rawSql": "SELECT\n    CAST(CONCAT(anio, '-01-01') AS DATETIME) AS time,\n    pais AS metric,\n    balanza_comercial_usd AS value\nFROM indicadores\nWHERE balanza_comercial_usd IS NOT NULL\nAND codigo_pais IN (${pais:sqlstring})\nAND CAST(CONCAT(anio, '-01-01') AS DATETIME) BETWEEN $__timeFrom() AND $__timeTo()\nORDER BY time;",
           "refId": "A",
           "sql": {
             "columns": [
@@ -1011,7 +926,7 @@
             "mode": "palette-classic"
           },
           "custom": {
-            "axisBorderShow": false,
+            "axisBorderShow": true,
             "axisCenteredZero": false,
             "axisColorMode": "series",
             "axisLabel": "",
@@ -1063,38 +978,7 @@
           },
           "unit": "percent"
         },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Honduras"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "green"
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Mexico"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "red"
-                }
-              }
-            ]
-          }
-        ]
+        "overrides": []
       },
       "gridPos": {
         "h": 10,
@@ -1127,7 +1011,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\r\n    CAST(CONCAT(anio, '-01-01') AS DATETIME) AS time,\r\n    pais AS metric,\r\n    usuarios_internet_pct AS value\r\nFROM indicadores\r\nWHERE usuarios_internet_pct IS NOT NULL\r\nAND codigo_pais IN (${pais:sqlstring})\r\nAND CAST(CONCAT(anio, '-01-01') AS DATETIME) BETWEEN $__timeFrom() AND $__timeTo()\nORDER BY time;",
+          "rawSql": "SELECT\n    CAST(CONCAT(anio, '-01-01') AS DATETIME) AS time,\n    pais AS metric,\n    usuarios_internet_pct AS value\nFROM indicadores\nWHERE usuarios_internet_pct IS NOT NULL\nAND codigo_pais IN (${pais:sqlstring})\nAND CAST(CONCAT(anio, '-01-01') AS DATETIME) BETWEEN $__timeFrom() AND $__timeTo()\nORDER BY time;",
           "refId": "A",
           "sql": {
             "columns": [
@@ -1160,10 +1044,10 @@
       "fieldConfig": {
         "defaults": {
           "color": {
-            "mode": "palette-classic-by-name"
+            "mode": "palette-classic"
           },
           "custom": {
-            "axisBorderShow": false,
+            "axisBorderShow": true,
             "axisCenteredZero": false,
             "axisColorMode": "series",
             "axisLabel": "",
@@ -1171,7 +1055,7 @@
             "barAlignment": 0,
             "barWidthFactor": 0.6,
             "drawStyle": "line",
-            "fillOpacity": 10,
+            "fillOpacity": 25,
             "gradientMode": "opacity",
             "hideFrom": {
               "legend": false,
@@ -1179,7 +1063,7 @@
               "viz": false
             },
             "insertNulls": false,
-            "lineInterpolation": "smooth",
+            "lineInterpolation": "stepBefore",
             "lineStyle": {
               "fill": "solid"
             },
@@ -1199,7 +1083,7 @@
               "mode": "off"
             }
           },
-          "decimals": 2,
+          "decimals": 1,
           "max": 100,
           "thresholds": {
             "mode": "absolute",
@@ -1217,38 +1101,7 @@
           "unit": "percent",
           "min": 0
         },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Honduras"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "green"
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Mexico"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "red"
-                }
-              }
-            ]
-          }
-        ]
+        "overrides": []
       },
       "gridPos": {
         "h": 10,
@@ -1281,7 +1134,7 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\r\n    CAST(CONCAT(anio, '-01-01') AS DATETIME) AS time,\r\n    pais AS metric,\r\n    electricidad_pct AS value\r\nFROM indicadores\r\nWHERE electricidad_pct IS NOT NULL\r\nAND codigo_pais IN (${pais:sqlstring})\r\nAND CAST(CONCAT(anio, '-01-01') AS DATETIME) BETWEEN $__timeFrom() AND $__timeTo()\nORDER BY time;",
+          "rawSql": "SELECT\n    CAST(CONCAT(anio, '-01-01') AS DATETIME) AS time,\n    pais AS metric,\n    electricidad_pct AS value\nFROM indicadores\nWHERE electricidad_pct IS NOT NULL\nAND codigo_pais IN (${pais:sqlstring})\nAND CAST(CONCAT(anio, '-01-01') AS DATETIME) BETWEEN $__timeFrom() AND $__timeTo()\nORDER BY time;",
           "refId": "A",
           "sql": {
             "columns": [
@@ -1318,7 +1171,7 @@
             "mode": "continuous-YlRd"
           },
           "custom": {
-            "axisBorderShow": false,
+            "axisBorderShow": true,
             "axisCenteredZero": false,
             "axisColorMode": "series",
             "axisLabel": "",
@@ -1353,11 +1206,12 @@
             ]
           },
           "unit": "percent"
-        }
+        },
+        "overrides": []
       },
       "gridPos": {
         "h": 10,
-        "w": 12,
+        "w": 8,
         "x": 0,
         "y": 23
       },
@@ -1424,102 +1278,72 @@
         "type": "mysql",
         "uid": "ag5y35n9soem8c"
       },
-      "description": "Último dato disponible del gasto público en salud (% del PIB) dentro del período seleccionado; puede corresponder a distintos años.",
+      "description": "Comparación histórica de las exportaciones e importaciones de Honduras y México, expresadas en dólares estadounidenses.",
       "fieldConfig": {
         "defaults": {
           "color": {
-            "fixedColor": "red",
-            "mode": "fixed"
+            "mode": "palette-classic"
           },
-          "decimals": 2,
-          "thresholds": {
-            "mode": "percentage",
-            "steps": [
-              {
-                "color": "green",
-                "value": 0
-              },
-              {
-                "color": "#EAB839",
-                "value": 60
-              },
-              {
-                "color": "red",
-                "value": 80
-              }
-            ]
+          "custom": {
+            "axisBorderShow": true,
+            "axisCenteredZero": false,
+            "axisColorMode": "series",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 25,
+            "gradientMode": "opacity",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "stepBefore",
+            "lineStyle": {
+              "fill": "solid"
+            },
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "showValues": false,
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
           },
-          "unit": "percent",
-          "min": 0,
-          "max": 10
+          "unit": "currencyUSD"
         },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Honduras"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "green"
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Mexico"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "red"
-                }
-              }
-            ]
-          }
-        ]
+        "overrides": []
       },
       "gridPos": {
         "h": 10,
-        "w": 12,
-        "x": 12,
+        "w": 8,
+        "x": 8,
         "y": 23
       },
-      "id": 8,
+      "id": 13,
       "options": {
-        "barShape": "rounded",
-        "barWidthFactor": 0.25,
-        "effects": {
-          "barGlow": true,
-          "centerGlow": true,
-          "gradient": true
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
         },
-        "endpointMarker": "glow",
-        "minVizHeight": 75,
-        "minVizWidth": 75,
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "segmentCount": 1,
-        "segmentSpacing": 0.3,
-        "shape": "circle",
-        "showThresholdLabels": false,
-        "showThresholdMarkers": false,
-        "sizing": "auto",
-        "sparkline": true,
-        "textMode": "value_and_name"
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        }
       },
       "pluginVersion": "13.3.2",
       "targets": [
@@ -1532,7 +1356,128 @@
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\r\n    CAST(CONCAT(anio, '-01-01') AS DATETIME) AS time,\r\n    pais AS metric,\r\n    gasto_publico_salud_pct_pib AS value\r\nFROM indicadores\r\nWHERE gasto_publico_salud_pct_pib IS NOT NULL\r\nAND codigo_pais IN (${pais:sqlstring})\r\nAND CAST(CONCAT(anio, '-01-01') AS DATETIME) BETWEEN $__timeFrom() AND $__timeTo()\nORDER BY time;",
+          "rawSql": "SELECT\n    CAST(CONCAT(anio, '-01-01') AS DATETIME) AS time,\n    CONCAT(pais, ' - Exportaciones') AS metric,\n    exportaciones_usd AS value\nFROM indicadores\nWHERE codigo_pais IN (${pais:sqlstring})\nAND exportaciones_usd IS NOT NULL\nAND CAST(CONCAT(anio, '-01-01') AS DATETIME)\n    BETWEEN $__timeFrom() AND $__timeTo()\n\nUNION ALL\n\nSELECT\n    CAST(CONCAT(anio, '-01-01') AS DATETIME) AS time,\n    CONCAT(pais, ' - Importaciones') AS metric,\n    importaciones_usd AS value\nFROM indicadores\nWHERE codigo_pais IN (${pais:sqlstring})\nAND importaciones_usd IS NOT NULL\nAND CAST(CONCAT(anio, '-01-01') AS DATETIME)\n    BETWEEN $__timeFrom() AND $__timeTo()\n\nORDER BY time;",
+          "refId": "A",
+          "sql": {
+            "columns": [
+              {
+                "parameters": [],
+                "type": "function"
+              }
+            ],
+            "groupBy": [
+              {
+                "property": {
+                  "type": "string"
+                },
+                "type": "groupBy"
+              }
+            ],
+            "limit": 50
+          }
+        }
+      ],
+      "title": "Exportaciones e importaciones",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "mysql",
+        "uid": "ag5y35n9soem8c"
+      },
+      "description": "Comparación histórica del gasto público en salud como porcentaje del Producto Interno Bruto de Honduras y México, mostrando la evolución de los recursos destinados al sector sanitario.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": true,
+            "axisCenteredZero": false,
+            "axisColorMode": "series",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "gradientMode": "opacity",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "stepBefore",
+            "lineStyle": {
+              "fill": "solid"
+            },
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "showValues": false,
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 8,
+        "x": 16,
+        "y": 23
+      },
+      "id": 8,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "13.3.2",
+      "targets": [
+        {
+          "dataset": "proyecto_clase",
+          "datasource": {
+            "type": "mysql",
+            "uid": "ag5y35n9soem8c"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT\n    CAST(CONCAT(anio, '-01-01') AS DATETIME) AS time,\n    pais AS metric,\n    gasto_publico_salud_pct_pib AS value\nFROM indicadores\nWHERE gasto_publico_salud_pct_pib IS NOT NULL\nAND codigo_pais IN (${pais:sqlstring})\nAND CAST(CONCAT(anio, '-01-01') AS DATETIME) BETWEEN $__timeFrom() AND $__timeTo()\nORDER BY time;",
           "refId": "A",
           "sql": {
             "columns": [
@@ -1554,12 +1499,373 @@
         }
       ],
       "title": "Gasto público en salud - Honduras y México",
-      "type": "gauge"
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "mysql",
+        "uid": "ag5y35n9soem8c"
+      },
+      "description": "Comparación histórica del porcentaje de población con acceso a electricidad en las zonas urbanas y rurales de Honduras y México.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "continuous-GrYlRd",
+            "seriesBy": "min"
+          },
+          "custom": {
+            "axisBorderShow": true,
+            "axisCenteredZero": false,
+            "axisColorMode": "series",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "gradientMode": "opacity",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "smooth",
+            "lineStyle": {
+              "fill": "solid"
+            },
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "showValues": false,
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "decimals": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "percent",
+          "min": 0,
+          "max": 100
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 0,
+        "y": 33
+      },
+      "id": 14,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "enableFacetedFilter": false,
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "13.3.2",
+      "targets": [
+        {
+          "dataset": "proyecto_clase",
+          "datasource": {
+            "type": "mysql",
+            "uid": "ag5y35n9soem8c"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT\n    CAST(CONCAT(anio, '-01-01') AS DATETIME) AS time,\n    CONCAT(pais, ' - Urbana') AS metric,\n    electricidad_urbana_pct AS value\nFROM indicadores\nWHERE codigo_pais IN (${pais:sqlstring})\nAND electricidad_urbana_pct IS NOT NULL\nAND CAST(CONCAT(anio, '-01-01') AS DATETIME)\n    BETWEEN $__timeFrom() AND $__timeTo()\n\nUNION ALL\n\nSELECT\n    CAST(CONCAT(anio, '-01-01') AS DATETIME) AS time,\n    CONCAT(pais, ' - Rural') AS metric,\n    electricidad_rural_pct AS value\nFROM indicadores\nWHERE codigo_pais IN (${pais:sqlstring})\nAND electricidad_rural_pct IS NOT NULL\nAND CAST(CONCAT(anio, '-01-01') AS DATETIME)\n    BETWEEN $__timeFrom() AND $__timeTo()\n\nORDER BY time;",
+          "refId": "A",
+          "sql": {
+            "columns": [
+              {
+                "parameters": [],
+                "type": "function"
+              }
+            ],
+            "groupBy": [
+              {
+                "property": {
+                  "type": "string"
+                },
+                "type": "groupBy"
+              }
+            ],
+            "limit": 50
+          }
+        }
+      ],
+      "title": "Cobertura eléctrica urbana y rural",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "mysql",
+        "uid": "ag5y35n9soem8c"
+      },
+      "description": "Evolución del índice de cobertura de servicios esenciales de salud de Honduras y México durante el período 1980-2025, según la disponibilidad de datos del Banco Mundial y la OMS.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": true,
+            "axisCenteredZero": false,
+            "axisColorMode": "series",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 25,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "showValues": false,
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "none",
+          "min": 0,
+          "max": 100,
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 8,
+        "y": 33
+      },
+      "id": 15,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "13.3.2",
+      "targets": [
+        {
+          "dataset": "proyecto_clase",
+          "datasource": {
+            "type": "mysql",
+            "uid": "ag5y35n9soem8c"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT\n    CAST(CONCAT(anio, '-01-01') AS DATETIME) AS time,\n    pais AS metric,\n    indice_uhc AS value\nFROM cobertura_salud\nWHERE codigo_pais IN (${pais:sqlstring})\nAND CAST(CONCAT(anio, '-01-01') AS DATETIME)\n    BETWEEN $__timeFrom() AND $__timeTo()\nORDER BY time;",
+          "refId": "A",
+          "sql": {
+            "columns": [
+              {
+                "parameters": [],
+                "type": "function"
+              }
+            ],
+            "groupBy": [
+              {
+                "property": {
+                  "type": "string"
+                },
+                "type": "groupBy"
+              }
+            ],
+            "limit": 50
+          }
+        }
+      ],
+      "title": "Cobertura de servicios de salud - Honduras y México",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "mysql",
+        "uid": "ag5y35n9soem8c"
+      },
+      "description": "Distribución poblacional de los 18 departamentos de Honduras según las proyecciones oficiales del INE.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "continuous-GrYlRd"
+          },
+          "custom": {
+            "axisBorderShow": true,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "fillOpacity": 80,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineWidth": 1,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "locale",
+          "min": 0,
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 16,
+        "y": 33
+      },
+      "id": 16,
+      "options": {
+        "barRadius": 0,
+        "barWidth": 0.97,
+        "fullHighlight": false,
+        "groupWidth": 0.7,
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "right",
+          "showLegend": false
+        },
+        "orientation": "horizontal",
+        "showValue": "always",
+        "stacking": "none",
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        },
+        "xTickLabelRotation": 0,
+        "xTickLabelSpacing": 0
+      },
+      "pluginVersion": "13.3.2",
+      "targets": [
+        {
+          "dataset": "proyecto_clase",
+          "datasource": {
+            "type": "mysql",
+            "uid": "ag5y35n9soem8c"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT\r\n    departamento,\r\n    poblacion AS Habitantes\r\nFROM poblacion_departamentos\r\nWHERE anio = ${anio_departamento:sqlstring}\r\nAND poblacion IS NOT NULL\r\nORDER BY poblacion DESC;",
+          "refId": "A",
+          "sql": {
+            "columns": [
+              {
+                "parameters": [],
+                "type": "function"
+              }
+            ],
+            "groupBy": [
+              {
+                "property": {
+                  "type": "string"
+                },
+                "type": "groupBy"
+              }
+            ],
+            "limit": 50
+          }
+        }
+      ],
+      "title": "Población por departamento de Honduras (${anio_departamento})",
+      "type": "barchart"
     }
   ],
   "preload": false,
   "refresh": "",
   "schemaVersion": 42,
+  "tags": [],
   "templating": {
     "list": [
       {
@@ -1574,7 +1880,6 @@
         },
         "definition": "SELECT DISTINCT\r\n    pais AS __text,\r\n    codigo_pais AS __value\r\nFROM indicadores\r\nORDER BY pais;",
         "description": "Filtro de indicadores socioeconómicos por país.",
-        "hide": 0,
         "includeAll": true,
         "label": "Seleccionar país",
         "multi": true,
@@ -1609,15 +1914,61 @@
         "refresh": 1,
         "regex": "",
         "regexApplyTo": "value",
-        "skipUrlSync": false,
-        "sort": 0,
+        "type": "query"
+      },
+      {
+        "allowCustomValue": false,
+        "current": {
+          "text": "2025",
+          "value": "2025"
+        },
+        "datasource": {
+          "type": "mysql",
+          "uid": "ag5y35n9soem8c"
+        },
+        "definition": "SELECT DISTINCT anio AS __text, anio AS __value FROM poblacion_departamentos WHERE poblacion IS NOT NULL ORDER BY anio DESC;",
+        "description": "Años con datos departamentales disponibles.",
+        "includeAll": false,
+        "label": "Año departamental",
+        "multi": false,
+        "name": "anio_departamento",
+        "options": [],
+        "query": {
+          "dataset": "proyecto_clase",
+          "editorMode": "code",
+          "format": "table",
+          "query": "SELECT DISTINCT anio AS __text, anio AS __value FROM poblacion_departamentos WHERE poblacion IS NOT NULL ORDER BY anio DESC;",
+          "rawQuery": true,
+          "rawSql": "SELECT DISTINCT anio AS __text, anio AS __value FROM poblacion_departamentos WHERE poblacion IS NOT NULL ORDER BY anio DESC;",
+          "refId": "SQLVariableQueryEditor-VariableQuery",
+          "sql": {
+            "columns": [
+              {
+                "parameters": [],
+                "type": "function"
+              }
+            ],
+            "groupBy": [
+              {
+                "property": {
+                  "type": "string"
+                },
+                "type": "groupBy"
+              }
+            ],
+            "limit": 50
+          }
+        },
+        "refresh": 1,
+        "regex": "",
+        "regexApplyTo": "value",
         "type": "query"
       }
     ]
   },
   "time": {
-    "from": "1980-01-01T00:00:00Z",
-    "to": "2025-12-31T23:59:59Z"
+    "from": "1980-01-01T00:00:00.000Z",
+    "to": "2025-12-31T23:59:59.000Z"
   },
   "timepicker": {
     "refresh_intervals": [
@@ -1635,6 +1986,7 @@
   },
   "timezone": "utc",
   "title": "Honduras vs México - Indicadores Socioeconómicos",
-  "version": 1,
-  "uid": "admhbz9"
+  "uid": "admhbz9",
+  "version": 90,
+  "weekStart": ""
 }

@@ -1,163 +1,163 @@
 [
-  {
-    "id": "8c3e9d21693fbe7a",
-    "type": "tab",
-    "label": "Proyecto Honduras y Mexico",
-    "disabled": false,
-    "info": "",
-    "env": []
-  },
-  {
-    "id": "e8ac69589ce44ce7",
-    "type": "mqtt in",
-    "z": "8c3e9d21693fbe7a",
-    "name": "Recibir indicadores",
-    "topic": "proyecto/indicadores",
-    "qos": "1",
-    "datatype": "json",
-    "broker": "a0a83a673c58b9dc",
-    "nl": false,
-    "rap": true,
-    "rh": 0,
-    "inputs": 0,
-    "x": 150,
-    "y": 100,
-    "wires": [
-      [
-        "f09ee3f0c76c8c99",
-        "e3c6b8684c1dbe3c"
-      ]
-    ]
-  },
-  {
-    "id": "f09ee3f0c76c8c99",
-    "type": "debug",
-    "z": "8c3e9d21693fbe7a",
-    "name": "debug 5",
-    "active": true,
-    "tosidebar": true,
-    "console": false,
-    "tostatus": false,
-    "complete": "false",
-    "statusVal": "",
-    "statusType": "auto",
-    "x": 380,
-    "y": 100,
-    "wires": []
-  },
-  {
-    "id": "c469e3d456679933",
-    "type": "mysql",
-    "z": "8c3e9d21693fbe7a",
-    "mydb": "3bf31a96e250d736",
-    "name": "Guardar indicadores",
-    "x": 640,
-    "y": 180,
-    "wires": [
-      [
-        "f5c6f50127361a84"
-      ]
-    ]
-  },
-  {
-    "id": "e3c6b8684c1dbe3c",
-    "type": "json",
-    "z": "8c3e9d21693fbe7a",
-    "name": "Convertir datos",
-    "property": "payload",
-    "action": "obj",
-    "pretty": false,
-    "x": 220,
-    "y": 180,
-    "wires": [
-      [
-        "bee59b2535c46ee1"
-      ]
-    ]
-  },
-  {
-    "id": "f5c6f50127361a84",
-    "type": "debug",
-    "z": "8c3e9d21693fbe7a",
-    "name": "debug 7",
-    "active": true,
-    "tosidebar": true,
-    "console": false,
-    "tostatus": false,
-    "complete": "false",
-    "statusVal": "",
-    "statusType": "auto",
-    "x": 400,
-    "y": 280,
-    "wires": []
-  },
-  {
-    "id": "bee59b2535c46ee1",
-    "type": "function",
-    "z": "8c3e9d21693fbe7a",
-    "name": "Insertar Datos ",
-    "func": "var datos = msg.payload;\n\nif (Buffer.isBuffer(datos)) {\n    datos = datos.toString();\n}\n\nif (typeof datos === \"string\") {\n    try {\n        datos = JSON.parse(datos);\n    } catch (error) {\n        node.error(\"Error al convertir JSON\", msg);\n        return null;\n    }\n}\n\nvar campos = [\n    \"anio\",\n    \"pais\",\n    \"codigo_pais\",\n    \"pib_usd\",\n    \"agricultura_pct_pib\",\n    \"industria_pct_pib\",\n    \"servicios_pct_pib\",\n    \"exportaciones_usd\",\n    \"importaciones_usd\",\n    \"electricidad_pct\",\n    \"electricidad_urbana_pct\",\n    \"electricidad_rural_pct\",\n    \"gasto_publico_salud_pct_pib\",\n    \"usuarios_internet_pct\",\n    \"balanza_comercial_usd\",\n    \"idh\",\n    \"poblacion_total\",\n    \"estado_datos\"\n];\n\nif (!datos || !datos.anio || !datos.codigo_pais) {\n    node.error(\"Datos incompletos\", msg);\n    return null;\n}\n\nmsg.topic = \"INSERT INTO indicadores (\" +\n    campos.join(\",\") +\n    \") VALUES (\" +\n    campos.map(() => \"?\").join(\",\") +\n    \") ON DUPLICATE KEY UPDATE \" +\n    campos.slice(3).map(c =>\n        c + \"=VALUES(\" + c + \")\"\n    ).join(\",\");\n\nmsg.payload = campos.map(c =>\n    datos[c] === \"\" || datos[c] == null\n        ? null\n        : datos[c]\n);\n\nreturn msg;",
-    "outputs": 1,
-    "timeout": 0,
-    "noerr": 0,
-    "initialize": "",
-    "finalize": "",
-    "libs": [],
-    "x": 420,
-    "y": 180,
-    "wires": [
-      [
-        "c469e3d456679933"
-      ]
-    ]
-  },
-  {
-    "id": "a0a83a673c58b9dc",
-    "type": "mqtt-broker",
-    "name": "MQTT Proyecto",
-    "broker": "127.0.0.1",
-    "port": 1883,
-    "clientid": "",
-    "autoConnect": true,
-    "usetls": false,
-    "protocolVersion": 4,
-    "keepalive": 60,
-    "cleansession": true,
-    "autoUnsubscribe": true,
-    "birthTopic": "",
-    "birthQos": "0",
-    "birthRetain": "false",
-    "birthPayload": "",
-    "birthMsg": {},
-    "closeTopic": "",
-    "closeQos": "0",
-    "closeRetain": "false",
-    "closePayload": "",
-    "closeMsg": {},
-    "willTopic": "",
-    "willQos": "0",
-    "willRetain": "false",
-    "willPayload": "",
-    "willMsg": {},
-    "userProps": "",
-    "sessionExpiry": ""
-  },
-  {
-    "id": "3bf31a96e250d736",
-    "type": "MySQLdatabase",
-    "name": "MariaDB Proyecto",
-    "host": "127.0.0.1",
-    "port": "3306",
-    "db": "proyecto_clase",
-    "tz": "",
-    "charset": "UTF8MB4"
-  },
-  {
-    "id": "884cead0352921e0",
-    "type": "global-config",
-    "env": [],
-    "modules": {
-      "node-red-node-mysql": "3.0.3"
+    {
+        "id": "8c3e9d21693fbe7a",
+        "type": "tab",
+        "label": "Proyecto Honduras y Mexico",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "e8ac69589ce44ce7",
+        "type": "mqtt in",
+        "z": "8c3e9d21693fbe7a",
+        "name": "Recibir indicadores",
+        "topic": "proyecto/+",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "a0a83a673c58b9dc",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 100,
+        "wires": [
+            [
+                "f09ee3f0c76c8c99",
+                "e3c6b8684c1dbe3c"
+            ]
+        ]
+    },
+    {
+        "id": "f09ee3f0c76c8c99",
+        "type": "debug",
+        "z": "8c3e9d21693fbe7a",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 380,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "c469e3d456679933",
+        "type": "mysql",
+        "z": "8c3e9d21693fbe7a",
+        "mydb": "3bf31a96e250d736",
+        "name": "Guardar indicadores",
+        "x": 640,
+        "y": 180,
+        "wires": [
+            [
+                "f5c6f50127361a84"
+            ]
+        ]
+    },
+    {
+        "id": "e3c6b8684c1dbe3c",
+        "type": "json",
+        "z": "8c3e9d21693fbe7a",
+        "name": "Convertir datos",
+        "property": "payload",
+        "action": "",
+        "pretty": false,
+        "x": 220,
+        "y": 180,
+        "wires": [
+            [
+                "bee59b2535c46ee1"
+            ]
+        ]
+    },
+    {
+        "id": "f5c6f50127361a84",
+        "type": "debug",
+        "z": "8c3e9d21693fbe7a",
+        "name": "debug 7",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 400,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "bee59b2535c46ee1",
+        "type": "function",
+        "z": "8c3e9d21693fbe7a",
+        "name": "Insertar Datos ",
+        "func": "var datos = msg.payload;\nvar topico = msg.topic;\n\nif (Buffer.isBuffer(datos)) {\n    datos = datos.toString();\n}\n\nif (typeof datos === \"string\") {\n    try {\n        datos = JSON.parse(datos);\n    } catch (error) {\n        node.error(\"Error al convertir JSON\", msg);\n        return null;\n    }\n}\n\nif (!datos || !datos.anio || !datos.codigo_pais) {\n    node.error(\"Registro incompleto\", msg);\n    return null;\n}\n\nvar anio = Number(datos.anio);\n\nif (!Number.isInteger(anio) || anio < 1980 || anio > 2025) {\n    node.error(\"Anio fuera del periodo permitido\", msg);\n    return null;\n}\n\nvar tabla;\nvar campos;\nvar actualizar;\n\n\n\nif (topico === \"proyecto/indicadores\") {\n\n    tabla = \"indicadores\";\n\n    campos = [\n        \"anio\",\n        \"pais\",\n        \"codigo_pais\",\n        \"pib_usd\",\n        \"agricultura_pct_pib\",\n        \"industria_pct_pib\",\n        \"servicios_pct_pib\",\n        \"exportaciones_usd\",\n        \"importaciones_usd\",\n        \"electricidad_pct\",\n        \"electricidad_urbana_pct\",\n        \"electricidad_rural_pct\",\n        \"gasto_publico_salud_pct_pib\",\n        \"usuarios_internet_pct\",\n        \"balanza_comercial_usd\",\n        \"idh\",\n        \"poblacion_total\",\n        \"estado_datos\"\n    ];\n\n    actualizar = campos.slice(3);\n\n    if (!datos.pais) {\n        node.error(\"Pais no especificado\", msg);\n        return null;\n    }\n}\n\n\n\nelse if (topico === \"proyecto/poblacion\") {\n\n    tabla = \"poblacion_departamentos\";\n\n    campos = [\n        \"anio\",\n        \"codigo_pais\",\n        \"departamento\",\n        \"poblacion\",\n        \"estado_datos\"\n    ];\n\n    actualizar = [\n        \"poblacion\",\n        \"estado_datos\"\n    ];\n\n    if (!datos.departamento ||\n        datos.codigo_pais !== \"HND\") {\n        node.error(\"Departamento no valido\", msg);\n        return null;\n    }\n\n    if (datos.poblacion != null &&\n        datos.poblacion !== \"\" &&\n        (!Number.isSafeInteger(Number(datos.poblacion)) ||\n         Number(datos.poblacion) < 0)) {\n        node.error(\"Poblacion no valida\", msg);\n        return null;\n    }\n}\n\n\n\nelse if (topico === \"proyecto/salud\") {\n\n    tabla = \"cobertura_salud\";\n\n    campos = [\n        \"anio\",\n        \"pais\",\n        \"codigo_pais\",\n        \"indice_uhc\",\n        \"estado_datos\"\n    ];\n\n    actualizar = [\n        \"indice_uhc\",\n        \"estado_datos\"\n    ];\n\n    if (!datos.pais) {\n        node.error(\"Pais no especificado\", msg);\n        return null;\n    }\n\n    if (datos.indice_uhc != null &&\n        datos.indice_uhc !== \"\" &&\n        (!Number.isFinite(Number(datos.indice_uhc)) ||\n         Number(datos.indice_uhc) < 0 ||\n         Number(datos.indice_uhc) > 100)) {\n        node.error(\"Indice de salud no valido\", msg);\n        return null;\n    }\n}\n\n\n\nelse {\n    node.warn(\"Topico no reconocido: \" + topico);\n    return null;\n}\n\nif (![\"HND\", \"MEX\"].includes(datos.codigo_pais)) {\n    node.error(\"Codigo de pais no valido\", msg);\n    return null;\n}\n\n\n\nmsg.topic =\n    \"INSERT INTO \" + tabla + \" (\" +\n    campos.join(\", \") +\n    \") VALUES (\" +\n    campos.map(() => \"?\").join(\", \") +\n    \") ON DUPLICATE KEY UPDATE \" +\n    actualizar.map(c =>\n        c + \"=VALUES(\" + c + \")\"\n    ).join(\", \");\n\n\n\nmsg.payload = campos.map(c =>\n    datos[c] === \"\" || datos[c] == null\n        ? null\n        : datos[c]\n);\n\nnode.status({\n    fill: \"green\",\n    shape: \"dot\",\n    text: tabla\n});\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 180,
+        "wires": [
+            [
+                "c469e3d456679933"
+            ]
+        ]
+    },
+    {
+        "id": "a0a83a673c58b9dc",
+        "type": "mqtt-broker",
+        "name": "MQTT Proyecto",
+        "broker": "127.0.0.1",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "3bf31a96e250d736",
+        "type": "MySQLdatabase",
+        "name": "MariaDB Proyecto",
+        "host": "127.0.0.1",
+        "port": "3306",
+        "db": "proyecto_clase",
+        "tz": "",
+        "charset": "UTF8MB4"
+    },
+    {
+        "id": "23a4804af64853a3",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-node-mysql": "3.0.3"
+        }
     }
-  }
 ]

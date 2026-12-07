@@ -20,14 +20,29 @@
 -- Current Database: `proyecto_clase`
 --
 
-CREATE DATABASE /*!32312 IF NOT EXISTS*/ `proyecto_clase` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci */;
+CREATE DATABASE /*!32312 IF NOT EXISTS*/ `proyecto_clase` /*!40100 DEFAULT CHARACTER SET latin1 COLLATE latin1_swedish_ci */;
 
 USE `proyecto_clase`;
 
 --
--- Table structure for table `indicadores`
+-- Table structure for table `cobertura_salud`
 --
 
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE IF NOT EXISTS `cobertura_salud` (
+  `anio` int(11) NOT NULL,
+  `pais` varchar(30) NOT NULL,
+  `codigo_pais` varchar(3) NOT NULL,
+  `indice_uhc` double DEFAULT NULL,
+  `estado_datos` varchar(100) DEFAULT NULL,
+  PRIMARY KEY (`anio`,`codigo_pais`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `indicadores`
+--
 
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -51,7 +66,23 @@ CREATE TABLE IF NOT EXISTS `indicadores` (
   `poblacion_total` bigint(20) DEFAULT NULL,
   `estado_datos` text DEFAULT NULL,
   PRIMARY KEY (`anio`,`codigo_pais`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `poblacion_departamentos`
+--
+
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE IF NOT EXISTS `poblacion_departamentos` (
+  `anio` int(11) NOT NULL,
+  `codigo_pais` varchar(3) NOT NULL,
+  `departamento` varchar(60) NOT NULL,
+  `poblacion` bigint(20) DEFAULT NULL,
+  `estado_datos` varchar(100) DEFAULT NULL,
+  PRIMARY KEY (`anio`,`codigo_pais`,`departamento`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
@@ -63,4 +94,4 @@ CREATE TABLE IF NOT EXISTS `indicadores` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-02  3:05:41
+-- Dump completed on 2026-12-06 22:48:05
